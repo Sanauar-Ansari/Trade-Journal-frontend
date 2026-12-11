@@ -1,11 +1,30 @@
+import {BrowserRouter , Route, Routes} from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import Dashboard from './pages/Dashboard';
+import Reports from './pages/Reports';
+import VendorPage from './pages/VendorPage';
+import Sidebar from './components/Layout/Sidebar';
+
+
+
+
 function App() {
   // test
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-      <h1 className="text-4xl font-bold text-green-400">
-        Trade Journal
-      </h1>
+    <BrowserRouter>
+    <div className="flex min-h-screen" >
+      <Sidebar />
+      <div className="flex-1">
+        <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/vendor" element={<VendorPage />} />
+      </Routes>
+      </div>
     </div>
+
+    </BrowserRouter>
   )
 }
 
