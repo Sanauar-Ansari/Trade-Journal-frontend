@@ -17,6 +17,7 @@ const navItems: NavItem[] = [
     { id: '2', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
     { id: '3', label: 'Reports', icon: FileBarChart, path: '/reports' },
     { id: '4', label: 'Vendor', icon: Store, path: '/vendor' },
+    { id: '5', label: 'Sign In', icon: Home, path: '/signin' },
 ];
 
 const Sidebar = () => {

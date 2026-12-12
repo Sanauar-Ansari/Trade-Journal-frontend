@@ -4,6 +4,8 @@ import Dashboard from './pages/Dashboard';
 import Reports from './pages/Reports';
 import VendorPage from './pages/VendorPage';
 import Sidebar from './components/Layout/Sidebar';
+import SigninPage from './pages/SigninPage';
+import SignUpPage from './pages/SignUpPage';
 
 
 
@@ -16,6 +18,8 @@ function App() {
       <Sidebar />
       <div className="flex-1">
         <Routes>
+           <Route path="/signin" element={<SigninPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/reports" element={<Reports />} />
