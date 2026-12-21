@@ -1,4 +1,4 @@
-import {BrowserRouter , Route, Routes} from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import Dashboard from './pages/Dashboard';
 import Reports from './pages/Reports';
@@ -8,28 +8,89 @@ import SigninPage from './pages/SigninPage';
 import SignUpPage from './pages/SignUpPage';
 
 
+const checkAuthValidity = () => {
+  // Check both localStorage and sessionStorage
+  const isAuthenticatedLocal = localStorage.getItem('isAuthenticated');
+  const isAuthenticatedSession = sessionStorage.getItem('isAuthenticated');
+  
+  if (!isAuthenticatedLocal && !isAuthenticatedSession) return false;
+
+  const authExpiry = localStorage.getItem('authExpiry');
+  
+  // If no expiry is set, it's a session-based login (valid until browser closes)
+  if (!authExpiry) return true;
+
+  // Check if the expiry date has passedd
+  const expiryDate = new Date(authExpiry);
+  const now = new Date();
+
+  if (now > expiryDate) {
+    // Auth has expired, clear storage
+    localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('authExpiry');
+    localStorage.removeItem('userData');
+    return false;
+  }
+
+  return true;
+};
 
 
-function App() {
-  // test
+const ProtectedRoute = ({ children }) => {
+  const isValid = checkAuthValidity();
+  return isValid ? <>{children}</> : <Navigate to="/signin" replace />;
+};
+
+const PublicRoute = ({ children }) => {
+  const isValid = checkAuthValidity();
+  return !isValid ? <>{children}</> : <Navigate to="/" replace />;
+};
+
+const AppLayout = () => {
+  const location = useLocation();
+  const isAuthenticated = checkAuthValidity();
+
   return (
-    <BrowserRouter>
-    <div className="flex min-h-screen" >
-      <Sidebar />
+    <div className="flex min-h-screen">
+      {isAuthenticated && <Sidebar />}
       <div className="flex-1">
-        <Routes>
-           <Route path="/signin" element={<SigninPage />} />
-        <Route path="/signup" element={<SignUpPage />} />
-        <Route path="/" element={<HomePage />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/reports" element={<Reports />} />
-        <Route path="/vendor" element={<VendorPage />} />
-      </Routes>
+        <Routes location={location}>
+          <Route
+            path="/signin"
+            element={<PublicRoute><SigninPage /></PublicRoute>}
+          />
+          <Route
+            path="/signup"
+            element={<PublicRoute><SignUpPage /></PublicRoute>}
+          />
+          <Route
+            path="/"
+            element={<ProtectedRoute><HomePage /></ProtectedRoute>}
+          />
+          <Route
+            path="/dashboard"
+            element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
+          />
+          <Route
+            path="/reports"
+            element={<ProtectedRoute><Reports /></ProtectedRoute>}
+          />
+          <Route
+            path="/vendor"
+            element={<ProtectedRoute><VendorPage /></ProtectedRoute>}
+          />
+        </Routes>
       </div>
     </div>
+  );
+};
 
+function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
     </BrowserRouter>
-  )
+  );
 }
 
 export default App

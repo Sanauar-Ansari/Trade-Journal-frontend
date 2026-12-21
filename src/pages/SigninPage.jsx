@@ -1,17 +1,72 @@
-import { Lock, Mail } from 'lucide-react';
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Lock, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../data/constants';
 
 const SigninPage = () => {
-    const [email,setEmail]=useState('');
+    const [mobileNumber,setMobileNumber]=useState('');
     const [password,setPassword]=useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log('Email:', email);
-        console.log('Password:', password);
-        // Handle sign in logic here
+    const navigate = useNavigate();
+
+  const validateMobileNumber = (mobileNumber) => {
+    return /^[0-9]{10}$/.test(mobileNumber);
+  };
+
+
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!mobileNumber) {
+      setError('Mobile number is required');
+      return;
+    }
+
+    if (!validateMobileNumber(mobileNumber)) {
+      setError('Please enter a valid 10-digit mobile number');
+      return;
+    }
+
+    if (!password) {
+      setError('Password is required');
+      return;
+    }
+
+    setError('');
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/users/signin`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          mobileNumber: mobileNumber,
+          password: password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        sessionStorage.setItem('isAuthenticated', 'true');
+
+        if (data.data) {
+          sessionStorage.setItem('userData', JSON.stringify(data.data));
+        }
+
+        navigate('/');
+      } else {
+        setError(data.message || 'Invalid mobile number or password');
+      }
+    } catch (requestError) {
+      console.error('Sign in error:', requestError);
+      setError('Unable to connect to server. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
     };
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 flex items-center justify-center p-4">
@@ -41,20 +96,21 @@ const SigninPage = () => {
                 )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address
+              <label htmlFor="mobileNumber" className="block text-sm font-medium text-gray-700 mb-2">
+                Mobile Number
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
+                  <Phone className="h-5 w-5 text-gray-400" />
                 </div>
                 <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  id="mobileNumber"
+                  type="tel"
+                  value={mobileNumber}
+                  onChange={(e) => setMobileNumber(e.target.value)}
                   className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 outline-none"
-                  placeholder="you@example.com"
+                  placeholder="9876543210"
+                  pattern="[0-9]{10}"
                   required
                 />
               </div>
@@ -81,8 +137,12 @@ const SigninPage = () => {
 
 
             <div>
-               <button type="submit" className="w-full bg-blue-500 text-white py-3 px-4 rounded-lg  hover:bg-blue-600 hover:cursor-pointer transition-all duration-200">
-                 Sign In
+               <button
+                 type="submit"
+                 disabled={isLoading}
+                 className="w-full bg-blue-500 text-white py-3 px-4 rounded-lg hover:bg-blue-600 hover:cursor-pointer transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+               >
+                 {isLoading ? 'Signing In...' : 'Sign In'}
                </button>
             </div>
               

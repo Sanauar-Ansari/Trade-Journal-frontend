@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Phone, User } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../data/constants';
 
 const SignUpPage = () => {
     const [name, setName] = useState('');
@@ -9,14 +10,61 @@ const SignUpPage = () => {
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const navigate = useNavigate();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log('Name:', name);
-        console.log('Email:', email);
-        console.log('Mobile Number:', mobileNumber);
-        console.log('Password:', password);
-        // Handle sign up logic here
+
+        if (!name.trim()) {
+            setError('Full name is required');
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setError('Please enter a valid email address');
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(mobileNumber)) {
+            setError('Please enter a valid 10-digit mobile number');
+            return;
+        }
+
+        if (!password) {
+            setError('Password is required');
+            return;
+        }
+
+        setError('');
+        setIsLoading(true);
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/users/signup`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: name.trim(),
+                    email,
+                    mobileNumber,
+                    password,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                navigate('/signin', { replace: true });
+            } else {
+                setError(data.message || 'Unable to create account');
+            }
+        } catch (requestError) {
+            console.error('Sign up error:', requestError);
+            setError('Unable to connect to server. Please try again.');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
