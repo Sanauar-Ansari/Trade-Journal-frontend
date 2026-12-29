@@ -110,16 +110,16 @@ const Card = ({ title, children, className = '' }: { title: string; children: Re
 
 const MetricRow = ({ label, value, valueClass = '' }: { label: string; value: string; valueClass?: string }) => (
     <div className="flex items-center justify-between gap-4 border-b border-slate-800 py-2.5 last:border-b-0">
-        <span className="text-sm text-sky-400">{label}</span>
-        <span className={`text-right text-sm font-semibold text-slate-100 ${valueClass}`}>{value}</span>
+        <span className="text-sm">{label}</span>
+        <span className={`text-right text-sm font-semibold ${valueClass}`}>{value}</span>
     </div>
 );
 
 const SummaryCard = ({ label, value, detail, valueClass = '' }: { label: string; value: string; detail: string; valueClass?: string }) => (
     <section className="rounded-lg border border-slate-800 bg-slate-950 p-5">
-        <p className="text-sm text-sky-400">{label}</p>
+        <p className="text-sm">{label}</p>
         <p className={`mt-3 text-3xl font-bold ${valueClass}`}>{value}</p>
-        <p className="mt-2 text-sm text-sky-400">{detail}</p>
+        <p className="mt-2 text-sm text-gray-400">{detail}</p>
     </section>
 );
 
@@ -196,17 +196,17 @@ const Dashboard = () => {
 
     return (
         <div className="min-h-screen w-full bg-slate-900 text-slate-100">
-            <header className="flex w-full items-center justify-between border-b border-slate-800 bg-slate-950 px-6 py-5">
+            <header className="flex w-full items-center justify-between border-b border-slate-800 bg-slate-950 px-6 py-6">
                 <div>
                     <h1 className="text-xl font-bold text-slate-100">DASHBOARD</h1>
-                    <p className="text-sm text-sky-400">Trading overview</p>
+                    {/* <p className="text-sm text-sky-400">Trading overview</p> */}
                 </div>
-                <span className="text-sm text-slate-300">Demo Account</span>
+                <span className="text-sm text-slate-300">Real Account</span>
             </header>
 
             <main className="space-y-5 p-4 md:p-6">
                 <section className="flex flex-col gap-4 rounded-lg border border-slate-800 bg-slate-950 p-4 lg:flex-row lg:items-end">
-                    <label className="flex-1 text-xs text-sky-400">
+                    <label className="flex-1 text-xs">
                         Symbol
                         <select
                             value={filters.symbol}
@@ -223,7 +223,7 @@ const Dashboard = () => {
                         </select>
                     </label>
 
-                    <label className="flex-1 text-xs text-sky-400">
+                    <label className="flex-1 text-xs">
                         Direction
                         <select
                             value={filters.direction}
@@ -236,7 +236,7 @@ const Dashboard = () => {
                         </select>
                     </label>
 
-                    <label className="flex-1 text-xs text-sky-400">
+                    <label className="flex-1 text-xs">
                         Start date
                         <input
                             type="date"
@@ -246,7 +246,7 @@ const Dashboard = () => {
                         />
                     </label>
 
-                    <label className="flex-1 text-xs text-sky-400">
+                    <label className="flex-1 text-xs">
                         End date
                         <input
                             type="date"
@@ -277,21 +277,21 @@ const Dashboard = () => {
                         </section>
 
                         <section className="grid gap-4 xl:grid-cols-3">
-                            <Card title="Trade outcomes" className="xl:col-span-2">
+                            <Card title={`Trade outcomes, out of ${analytics.totalTrades} trades`} className="xl:col-span-2">
                                 <div className="flex h-3 overflow-hidden rounded-full bg-slate-800">
                                     <div className="bg-emerald-400" style={{ width: `${winningWidth}%` }} />
                                     <div className="bg-red-400" style={{ width: `${losingWidth}%` }} />
                                     <div className="bg-sky-400" style={{ width: `${breakevenWidth}%` }} />
                                 </div>
                                 <div className="mt-4 grid grid-cols-3 gap-3">
-                                    <div><p className="text-xs text-sky-400">Winning</p><p className="mt-1 text-2xl font-bold text-emerald-400">{analytics.winningTrades}</p><p className="text-xs text-sky-400">{formatPercent(analytics.winRate)}</p></div>
-                                    <div><p className="text-xs text-sky-400">Losing</p><p className="mt-1 text-2xl font-bold text-red-400">{analytics.losingTrades}</p><p className="text-xs text-sky-400">{formatPercent(analytics.lossRate)}</p></div>
-                                    <div><p className="text-xs text-sky-400">Breakeven</p><p className="mt-1 text-2xl font-bold text-sky-300">{analytics.breakevenTrades}</p><p className="text-xs text-sky-400">{formatPercent(analytics.breakevenRate)}</p></div>
+                                    <div><p className="text-xs">Winning</p><p className="mt-1 text-2xl font-bold text-emerald-400">{analytics.winningTrades}</p><p className="text-xs text-gray-400">{formatPercent(analytics.winRate)}</p></div>
+                                    <div><p className="text-xs">Losing</p><p className="mt-1 text-2xl font-bold text-red-400">{analytics.losingTrades}</p><p className="text-xs text-gray-400">{formatPercent(analytics.lossRate)}</p></div>
+                                    <div><p className="text-xs">Breakeven</p><p className="mt-1 text-2xl font-bold text-sky-300">{analytics.breakevenTrades}</p><p className="text-xs text-gray-400">{formatPercent(analytics.breakevenRate)}</p></div>
                                 </div>
-                                <p className="mt-5 text-sm text-sky-400">Loss by trade</p>
+                                <p className="mt-5 text-sm">Loss by trade</p>
                                 <div className="mt-2 space-y-2">
-                                    <div className="grid grid-cols-[90px_1fr_80px] items-center gap-3 text-xs text-sky-400"><span>Largest</span><div className="h-2 rounded-full bg-slate-800"><div className="h-full rounded-full bg-red-400" style={{ width: analytics.largestLosingTrade ? `${Math.min(Math.abs(analytics.largestLosingTrade) / Math.max(Math.abs(analytics.largestLosingTrade), 1) * 100, 100)}%` : '0%' }} /></div><span className="text-right text-red-400">{formatCurrency(analytics.largestLosingTrade, currency)}</span></div>
-                                    <div className="grid grid-cols-[90px_1fr_80px] items-center gap-3 text-xs text-sky-400"><span>Average</span><div className="h-2 rounded-full bg-slate-800"><div className="h-full rounded-full bg-red-400" style={{ width: analytics.averageLosingTrade ? '60%' : '0%' }} /></div><span className="text-right text-red-400">{formatCurrency(analytics.averageLosingTrade, currency)}</span></div>
+                                    <div className="grid grid-cols-[90px_1fr_80px] items-center gap-3 text-xs"><span>Largest</span><div className="h-2 rounded-full bg-slate-800"><div className="h-full rounded-full bg-red-400" style={{ width: analytics.largestLosingTrade ? `${Math.min(Math.abs(analytics.largestLosingTrade) / Math.max(Math.abs(analytics.largestLosingTrade), 1) * 100, 100)}%` : '0%' }} /></div><span className="text-right text-red-400">{formatCurrency(analytics.largestLosingTrade, currency)}</span></div>
+                                    <div className="grid grid-cols-[90px_1fr_80px] items-center gap-3 text-xs"><span>Average</span><div className="h-2 rounded-full bg-slate-800"><div className="h-full rounded-full bg-red-400" style={{ width: analytics.averageLosingTrade ? '60%' : '0%' }} /></div><span className="text-right text-red-400">{formatCurrency(analytics.averageLosingTrade, currency)}</span></div>
                                 </div>
                             </Card>
 

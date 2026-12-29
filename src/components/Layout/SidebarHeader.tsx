@@ -10,9 +10,9 @@ const SidebarHeader = () => {
     const userData = getUserData();
 
     return (
-        <div className="p-4 border-b border-gray-200">
-            <h1 className="text-lg font-medium">{userData?.userName || 'User'}</h1>
-            <p className="text-sm text-gray-500">{userData?.email || 'user@example.com'}</p>
+        <div className="p-4 border-b border-slate-800">
+            <h1 className="text-lg text-white font-medium">{userData?.userName || 'User'}</h1>
+            <p className="text-sm text-white">{userData?.email || 'user@example.com'}</p>
         </div>
     );
 };

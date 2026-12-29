@@ -14,15 +14,14 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { id: '1', label: 'Dashboard', icon: LayoutDashboard, path: '/' },
-    // { id: '2', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
+    
     { id: '3', label: 'Reports', icon: FileBarChart, path: '/reports' },
     { id: '4', label: 'Vendor', icon: Store, path: '/vendor' },
-    // { id: '5', label: 'Sign In', icon: Home, path: '/signin' },
 ];
 
 const Sidebar = () => {
     return (
-        <div className="w-50 bg-white border-r border-gray-200 h-screen flex flex-col">
+        <div className="w-50 bg-slate-900 border-r border-slate-800 h-screen flex flex-col">
             <SidebarHeader />
             <nav className="flex-1 p-4 space-y-2">
                 {navItems.map((item) => {
@@ -35,8 +34,8 @@ const Sidebar = () => {
                             className={({ isActive }) =>
                                 `flex items-center gap-3 p-2 mb-2 rounded transition-colors ${
                                     isActive
-                                        ? 'bg-gray-100 text-gray-900 font-medium'
-                                        : 'text-gray-700 hover:bg-gray-100'
+                                        ? 'bg-slate-800 text-slate-100 font-medium'
+                                        : 'text-slate-300 hover:bg-slate-800 hover:text-slate-100'
                                 }`
                             }
                         >
