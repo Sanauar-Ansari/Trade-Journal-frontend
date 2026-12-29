@@ -65,12 +65,12 @@ const AppLayout = () => {
           />
           <Route
             path="/"
-            element={<ProtectedRoute><HomePage /></ProtectedRoute>}
-          />
-          <Route
-            path="/dashboard"
             element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
           />
+          {/* <Route
+            path="/dashboard"
+            element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
+          /> */}
           <Route
             path="/reports"
             element={<ProtectedRoute><Reports /></ProtectedRoute>}

@@ -1,6 +1,6 @@
 
 import { NavLink } from 'react-router-dom';
-import { Home, LayoutDashboard, FileBarChart, Store, type LucideIcon } from 'lucide-react';
+import { LayoutDashboard, FileBarChart, Store, type LucideIcon } from 'lucide-react';
 import SidebarHeader from './SidebarHeader';
 import SidebarFooter from './SidebarFooter';
 import React from 'react';
@@ -13,8 +13,8 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-    { id: '1', label: 'Home', icon: Home, path: '/' },
-    { id: '2', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
+    { id: '1', label: 'Dashboard', icon: LayoutDashboard, path: '/' },
+    // { id: '2', label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
     { id: '3', label: 'Reports', icon: FileBarChart, path: '/reports' },
     { id: '4', label: 'Vendor', icon: Store, path: '/vendor' },
     // { id: '5', label: 'Sign In', icon: Home, path: '/signin' },
