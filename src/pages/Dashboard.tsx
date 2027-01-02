@@ -214,7 +214,7 @@ const Dashboard = () => {
                             className="mt-2 w-full rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 outline-none focus:border-sky-500"
                         >
                             <option>All</option>
-                            <option>XAUUSD</option>
+                            <option>GOLD</option>
                             <option>BTCUSD</option>
                             <option>EURUSD</option>
                             <option>US100CASH</option>
